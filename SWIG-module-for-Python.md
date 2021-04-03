@@ -1,11 +1,12 @@
 **How to compile the SWIG module for Python:**
 
 ```/bin/bash
-swig -python -c++ nfdrs.i
-g++ -fPIC -I /usr/include/python3.8 -c deadfuelmoisture.cpp \ 
-   livefuelmoisture.cpp DFMCalcState.cpp LFMCalcState.cpp \
-   NFDR2016CalcState.cpp nfdrs2016.cpp nfdrs_wrap.cxx
-g++ -fPIC -I /usr/include/python3.8 -c deadfuelmoisture.cpp nfdrs_wrap.cxx
+swig -python -py3 -c++ nfdrs.i
+g++ -fPIC -I /usr/include/python3.8 \
+   -c deadfuelmoisture.cpp livefuelmoisture.cpp \
+   DFMCalcState.cpp LFMCalcState.cpp \
+   NFDR2016CalcState.cpp nfdrs2016.cpp \
+   station.cpp utctime.cpp nfdrs_wrap.cxx
 g++ -shared *.o -o _nfdrs.so -lgomp
 ```
 
