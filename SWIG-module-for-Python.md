@@ -12,7 +12,7 @@ g++ -shared *.o -o _nfdrs.so -lgomp
 
 **Example usage to test functions:**
 
-```/bin/bash
+```python
 python3
 >>> import nfdrs
 >>> nf= nfdrs.DeadFuelMoisture_createDeadFuelMoisture1()
