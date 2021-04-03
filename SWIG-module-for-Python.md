@@ -1,5 +1,7 @@
 **How to compile the SWIG module for Python:**
 
+SWIG 4 or newer is required.  
+
 ```bash
 swig -python -py3 -c++ nfdrs.i
 g++ -fPIC -I /usr/include/python3.8 \
